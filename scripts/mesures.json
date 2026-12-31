@@ -1,0 +1,8 @@
+[
+  {"nom": "chat (Qwen3.5 4B)", "modele": "Qwen/Qwen3.5-4B", "quant": "Q4_K_M", "contexte": 65536,
+   "memoire_mio": 5293, "vitesse": 68.1, "module_image_octets": 672423616, "fichier_octets": 2740937888},
+  {"nom": "gemma-4-e4b", "modele": "google/gemma-4-E4B-it", "quant": "Q4_K_M", "contexte": 65536,
+   "memoire_mio": 5180, "vitesse": 63.2, "module_image_octets": 990372672, "fichier_octets": 4977171584},
+  {"nom": "gemma-4-26b-lite", "modele": "google/gemma-4-26B-A4B-it", "quant": "IQ4_XS", "contexte": 16384,
+   "memoire_mio": 13616, "vitesse": 61, "module_image_octets": 0, "fichier_octets": 13597177568}
+]

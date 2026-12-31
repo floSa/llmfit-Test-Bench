@@ -64,6 +64,18 @@ def main():
         reel = m["fichier_octets"] / 1e9
         print(f"| {m['nom']} | {plan['disk_size_gb']:.2f} | {reel:.2f} | {ecart(plan['disk_size_gb'], reel)} |")
 
+    # gemma-4-26b : 18 couches d'experts sur 30 au processeur (--n-cpu-moe 18), 8,7 Gio libres sur la carte.
+    # Mesures : LLM-Service, documentation/routage.md et routage/mesures/resultats.md (15 737 - 7 680 Mio).
+    info = json.loads(subprocess.run(
+        [str(ICI / "llmfit.sh"), "--memory", "8.7G", "--ram", "12G", "--json", "info", "google/gemma-4-26B-A4B-it"],
+        capture_output=True, text=True, check=True).stdout)["models"][0]
+    memoire = info["memory_required_gb"] * 1024
+    print("\n## Couches laissées au processeur (gemma-4-26b, 8,7 Gio libres, 12 Gio de mémoire vive)\n")
+    print("| Grandeur | Prédite | Mesurée | Écart |")
+    print("|---|---|---|---|")
+    print(f"| Mémoire de la carte, Mio ({info['best_quant']}) | {nombre(memoire)} | environ 8 057 | {ecart(memoire, 8057)} |")
+    print(f"| Vitesse, jetons/s | {info['estimated_tps']:.1f} | 28 | {ecart(info['estimated_tps'], 28)} |")
+
 
 if __name__ == "__main__":
     main()

@@ -22,3 +22,10 @@
 | gemma-4-e4b | 4.64 | 4.98 | -7 % |
 | gemma-4-26b-lite | 13.94 | 13.60 | +2 % |
 | gemma-4-26b (Q4_K_M) | 14.97 | 16.80 | -11 % |
+
+## Couches laissées au processeur (gemma-4-26b, 8,7 Gio libres, 12 Gio de mémoire vive)
+
+| Grandeur | Prédite | Mesurée | Écart |
+|---|---|---|---|
+| Mémoire de la carte, Mio (Q3_K_M) | 2 017 | environ 8 057 | -75 % |
+| Vitesse, jetons/s | 21.9 | 28 | -22 % |

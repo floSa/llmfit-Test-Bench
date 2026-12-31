@@ -1,0 +1,11 @@
+$ llmfit --memory 16380M --csv recommend -n 8
+name,provider,parameter_count,params_billion,context_length,fit_level,run_mode,score,score_quality,score_speed,score_fit,score_context,estimated_tps,memory_required_gb,memory_available_gb,utilization_pct,disk_size_gb,best_quant,runtime,use_case,release_date,license,is_moe,installed,runnable
+Sohailhosseini/Qwen3.5-9B-DeepSeek-V4-Flash-AWQ-W4A16,sohailhosseini,8.2B,8.21,262144,perfect,gpu,93.8,89.0,96.5,100.0,100.0,38.6,4.57,16.0,28.6,4.1,AWQ-4bit,vLLM,Multimodal,2026-08-21,apache-2.0,false,false,true
+letechlead/MiMo-V2.6-Distill-Qwen-9B-INT4-W4A16-AutoRound,letechlead,8.2B,8.21,262144,perfect,gpu,93.8,89.0,96.5,100.0,100.0,38.6,5.32,16.0,33.3,4.1,AutoRound-4bit,vLLM,Multimodal,2026-09-22,mit,false,false,true
+saidutta69/DeepSeek-R1-Qwen3-8B-heretic,saidutta69,8.2B,8.19,131072,good,gpu,93.5,94.4,77.4,100.0,100.0,19.3,9.63,16.0,60.2,8.6,Q8_0,llama.cpp,Reasoning,2026-10-08,mit,false,false,true
+nemozxy123/Huihui-Qwen3-VL-8B-Thinking-abliterated-AWQ-W4A16,nemozxy123,8.2B,8.19,262144,perfect,gpu,93.1,87.5,96.7,100.0,100.0,38.7,5.44,16.0,34.0,4.1,AWQ-4bit,vLLM,Multimodal,2026-05-30,apache-2.0,false,false,true
+Sharunkrish/WhiteRabbitNeo-2.5-Qwen-2.5-Coder-7B-AWQ,sharunkrish,7.6B,7.62,32768,perfect,gpu,93.0,86.0,100.0,100.0,100.0,41.6,4.48,16.0,28.0,3.81,AWQ-4bit,vLLM,Coding,2026-10-09,apache-2.0,false,false,true
+divagr1925/Qwen3.5-4B-Qwenputer-Filesystem,divagr1925,11.1B,11.1,262144,good,gpu,93.0,99.3,57.1,98.8,100.0,14.3,11.7,16.0,73.1,11.65,Q8_0,llama.cpp,Reasoning,2026-10-20,apache-2.0,false,false,true
+Orion-zhen/Qwen2.5-Coder-7B-Instruct-AWQ,orion-zhen,7.6B,7.62,32768,perfect,gpu,92.9,85.7,100.0,100.0,100.0,41.6,4.48,16.0,28.0,3.81,AWQ-4bit,vLLM,Coding,2024-09-20,apache-2.0,false,false,true
+Qwen/Qwen2.5-Coder-7B-Instruct-GPTQ-Int4,Alibaba,7.6B,7.62,32768,perfect,gpu,92.9,85.7,100.0,100.0,100.0,41.6,4.48,16.0,28.0,3.81,GPTQ-Int4,vLLM,Coding,2024-09-20,apache-2.0,false,false,true
+(code 0)

@@ -1,0 +1,9 @@
+estimate_concurrency : Estimate how many concurrent sessions of a model fit on this hardware at each context length, or the largest context for a number of users
+estimate_storage : Estimate the SSD size needed to keep a library of models that run on this hardware, at their selected quants
+get_installed_models : List models currently installed in local inference runtimes (Ollama, MLX, llama
+get_model_info : Get one model's details and how it fits this hardware (memory, best quant, run mode, speed, score), by name or a part of it that matches only one model
+get_runtimes : Check which local inference runtimes (Ollama, MLX, llama
+get_system_specs : Get hardware specs for this node (RAM, GPU, CPU)
+plan_hardware : Plan hardware requirements for running a specific model at a given context window size
+recommend_models : Recommend LLM models that fit this system's hardware, with optional filtering by use case, fit level, runtime, and license
+search_models : Search for LLM models by name, provider, or use case

@@ -1,0 +1,55 @@
+$ llmfit --memory 16380M --agent-turns 10 --agent-turn-tokens 2000 info Qwen/Qwen3.5-4B
+Agent workload: 10 tool turns x 2000 tokens on a 8192-token base = 28192-token context for memory estimation
+
+=== Qwen/Qwen3.5-4B ===
+
+Provider: Alibaba
+Parameters: 4.7B
+Quantization: Q4_K_M
+Best Quant: Q8_0
+Context Length: 262144 tokens
+Use Case: Multimodal, vision and text
+Category: Multimodal
+Released: 2026-02-27
+License: apache-2.0
+Runtime: llama.cpp (baseline est. ~34.0 tok/s)
+
+Score Breakdown:
+  Overall Score: 84.7 / 100
+  Quality: 76  Speed: 85  Fit: 100  Context: 100
+  Baseline Est. Speed: 34.0 tok/s
+
+Estimate Basis:
+  Confidence: estimated
+  Method: GPU bandwidth roofline — 288 GB/s x 0.55 efficiency
+  Models single-request generation at ctx <= 28192 tokens.
+  Prompt processing (prefill/TTFT) is not estimated for this model/hardware.
+  Baseline error band is roughly +/-30%.
+  Verify on this machine:
+    llmfit bench "Qwen/Qwen3.5-4B"    (against a running provider)
+    llama-bench -m <path-to-Q8_0-gguf> -ngl 99 -p 512 -n 128    (compare the tg128 row; get the path via `llmfit download`)
+
+Resource Requirements:
+  Min VRAM: 2.4 GB
+  Min RAM: 2.6 GB (CPU inference)
+  Recommended RAM: 4.3 GB
+  Disk (est): 4.9 GB (at Q8_0)
+  Disk/quant: Q8_0: 4.9G  Q6_K: 3.7G  Q5_K_M: 3.2G  Q4_K_M: 2.7G  IQ4_XS: 2.5G  Q3_K_M: 2.2G  IQ3_M: 2.2G  Q2_K: 1.7G
+
+Fit Analysis:
+  Status: 🟢 Perfect
+  Run Mode: GPU
+  Memory Utilization: 37.0% (5.9 / 16.0 GB)
+
+GGUF Downloads:
+  unsloth → https://huggingface.co/unsloth/Qwen3.5-4B-GGUF
+  mradermacher → https://huggingface.co/mradermacher/Qwen3.5-4B-GGUF
+  Tip: llmfit download unsloth/Qwen3.5-4B-GGUF --quant Q8_0
+
+Notes:
+  Context capped at 28192 tokens for estimation (model supports up to 262144; use --max-context to override)
+  GPU: model loaded into VRAM
+  Best quantization for hardware: Q8_0 (model default: Q4_K_M)
+  Baseline estimated speed: 34.0 tok/s
+
+(code 0)

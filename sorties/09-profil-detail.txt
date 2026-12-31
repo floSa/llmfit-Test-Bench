@@ -1,0 +1,22 @@
+$ llmfit hardware show apple-m3-max-128gb
+
+=== Hardware profile: apple-m3-max-128gb ===
+Source:                bundled
+Schema version:        1
+Describes GPU:         Apple M3 Max (provenance only — profiles are never auto-selected)
+
+Hardware
+  Total RAM:           128.00 GB
+  Unified memory:      yes
+  CPU name:            apple-m3-max-128gb (profile)
+  GPU name:            Apple M3 Max
+  GPU bandwidth:       400 GB/s
+  DDR bandwidth:       400 GB/s
+  GPU fp16 throughput: not set (prefill and TTFT report null)
+
+On this machine
+  RAM:                 128.00 GB
+  VRAM pool:           128.00 GB
+  GPU bandwidth used:  400 GB/s
+
+(code 0)

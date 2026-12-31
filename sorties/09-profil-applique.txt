@@ -1,0 +1,60 @@
+$ llmfit --profile apple-m3-max-128gb info google/gemma-4-26B-A4B-it
+
+=== google/gemma-4-26B-A4B-it ===
+
+Provider: Google
+Parameters: 25.8B
+Quantization: Q4_K_M
+Best Quant: Q8_0
+Context Length: 262144 tokens
+Use Case: Multimodal, vision and text
+Category: Multimodal
+Released: 2026-03-11
+License: apache-2.0
+Runtime: llama.cpp (baseline est. ~41.8 tok/s)
+
+Score Breakdown:
+  Overall Score: 88.0 / 100
+  Quality: 76  Speed: 100  Fit: 100  Context: 100
+  Baseline Est. Speed: 41.8 tok/s
+
+Estimate Basis:
+  Confidence: estimated
+  Method: GPU bandwidth roofline — 400 GB/s x 0.55 efficiency
+  Models single-request generation at ctx <= 8192 tokens.
+  Prompt processing (prefill/TTFT) is not estimated for this model/hardware.
+  Baseline error band is roughly +/-30%.
+  Verify on this machine:
+    llmfit bench "google/gemma-4-26B-A4B-it"    (against a running provider)
+    llama-bench -m <path-to-Q8_0-gguf> -ngl 99 -p 512 -n 128    (compare the tg128 row; get the path via `llmfit download`)
+
+Resource Requirements:
+  Min VRAM: 13.2 GB
+  Min RAM: 14.4 GB (CPU inference)
+  Recommended RAM: 24.0 GB
+  Disk (est): 27.1 GB (at Q8_0)
+  Disk/quant: Q8_0: 27.1G  Q6_K: 20.6G  Q5_K_M: 17.5G  Q4_K_M: 15.0G  IQ4_XS: 13.9G  Q3_K_M: 12.4G  IQ3_M: 12.1G  Q2_K: 9.5G
+
+MoE Architecture:
+  Experts: 8 active / 128 total per token
+  Active VRAM: 2.4 GB (vs 13.2 GB full model)
+
+Fit Analysis:
+  Status: 🟢 Perfect
+  Run Mode: GPU
+  Memory Utilization: 21.6% (27.6 / 128.0 GB)
+
+GGUF Downloads:
+  unsloth → https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF
+  ggml-org → https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF
+  mradermacher → https://huggingface.co/mradermacher/gemma-4-26B-A4B-it-GGUF
+  Tip: llmfit download unsloth/gemma-4-26B-A4B-it-GGUF --quant Q8_0
+
+Notes:
+  Context capped at 8192 tokens for estimation (model supports up to 262144; use --max-context to override)
+  Unified memory: GPU and CPU share the same pool
+  MoE: 8/128 experts active (all share unified memory pool)
+  Best quantization for hardware: Q8_0 (model default: Q4_K_M)
+  Baseline estimated speed: 41.8 tok/s
+
+(code 0)

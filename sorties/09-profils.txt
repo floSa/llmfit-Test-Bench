@@ -1,0 +1,10 @@
+$ llmfit hardware list
+
+=== Hardware profiles ===
+NAME                             RAM  UNIFIED      GPU BW  FP16 TFLOP/S  SOURCE
+apple-m3-max-128gb            128 GB      yes    400 GB/s             -  bundled
+nvidia-rtx-4090                64 GB       no   1008 GB/s         165.2  bundled
+ryzen-ai-max-plus-395         128 GB      yes    256 GB/s          29.7  bundled
+
+Score models against one with: llmfit --profile <NAME> fit
+(code 0)

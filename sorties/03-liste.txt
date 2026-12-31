@@ -1,0 +1,21 @@
+
+=== Available LLM Models ===
+Total models: 23254 (sorted by: Date)
+
+╭────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬────────────────────────────────────┬─────────┬───────┬────────────┬────────────────┬──────┬─────────┬──────┬───────┬─────────┬─────────────╮
+│ Status │ Model                                                                                                           │ Provider                           │ Size    │ Score │ tok/s est. │ Quant          │ Conf │ Runtime │ Mode │ Mem % │ Context │ Added to HF │
+├────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────┼─────────┼───────┼────────────┼────────────────┼──────┼─────────┼──────┼───────┼─────────┼─────────────┤
+│ --     │ Bodya73/Merula-Azore-60M-SFT                                                                                    │ bodya73                            │ 62M     │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 4k      │ 2026-12-23  │
+│ --     │ FWKV/SoLMo-100M-Chat-PR                                                                                         │ fwkv                               │ 100M    │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 1k      │ 2026-12-23  │
+│ --     │ Shawn86/LatLM-482M                                                                                              │ shawn86                            │ 482M    │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 4k      │ 2026-12-23  │
+│ --     │ rohitdiwane/Qwen3-TTS-12Hz-0.6B-Base-female-en                                                                  │ rohitdiwane                        │ 906M    │ -     │ -          │ F16            │ -    │ -       │ -    │ -     │ 4k      │ 2026-12-23  │
+│ --     │ rohitdiwane/Qwen3-TTS-12Hz-0.6B-Base-multi-speaker-en                                                           │ rohitdiwane                        │ 906M    │ -     │ -          │ F16            │ -    │ -       │ -    │ -     │ 4k      │ 2026-12-23  │
+│ --     │ iM1chel/tydecks-1b-allround                                                                                     │ im1chel                            │ 1.1B    │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 2k      │ 2026-12-23  │
+│ --     │ nurfaizfoat/berbual-bm-v1                                                                                       │ nurfaizfoat                        │ 1.1B    │ -     │ -          │ F16            │ -    │ -       │ -    │ -     │ 4k      │ 2026-12-23  │
+│ --     │ SakanaAI/longtail-tts                                                                                           │ sakanaai                           │ 1.9B    │ -     │ -          │ F16            │ -    │ -       │ -    │ -     │ 4k      │ 2026-12-23  │
+│ --     │ codecheetos/rimspk-2026-12-23_08_40_09-lite                                                                     │ codecheetos                        │ 3.2B    │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 131k    │ 2026-12-23  │
+│ --     │ EverywhereSafety/SEAD-RL                                                                                        │ everywheresafety                   │ 4.0B    │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 262k    │ 2026-12-23  │
+│ --     │ inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1                                                                │ inclusionai                        │ 9.7B    │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 262k    │ 2026-12-23  │
+│ --     │ LoyalAI/Loyal-Puli-30B-MLX                                                                                      │ loyalai                            │ 26.4B   │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 131k    │ 2026-12-23  │
+│ --     │ Zhang-mg/Qwen4-35B-A3B-128e-MLX-4bit                                                                            │ zhang-mg                           │ 39.8B   │ -     │ -          │ Q4_K_M         │ -    │ -       │ -    │ -     │ 1048k   │ 2026-12-23  │
+lignes : 23262

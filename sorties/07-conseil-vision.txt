@@ -1,0 +1,8 @@
+$ llmfit --memory 16380M --csv recommend --capability vision -n 5
+name,provider,parameter_count,params_billion,context_length,fit_level,run_mode,score,score_quality,score_speed,score_fit,score_context,estimated_tps,memory_required_gb,memory_available_gb,utilization_pct,disk_size_gb,best_quant,runtime,use_case,release_date,license,is_moe,installed,runnable
+Sohailhosseini/Qwen3.5-9B-DeepSeek-V4-Flash-AWQ-W4A16,sohailhosseini,8.2B,8.21,262144,perfect,gpu,93.8,89.0,96.5,100.0,100.0,38.6,4.57,16.0,28.6,4.1,AWQ-4bit,vLLM,Multimodal,2026-08-21,apache-2.0,false,false,true
+letechlead/MiMo-V2.6-Distill-Qwen-9B-INT4-W4A16-AutoRound,letechlead,8.2B,8.21,262144,perfect,gpu,93.8,89.0,96.5,100.0,100.0,38.6,5.32,16.0,33.3,4.1,AutoRound-4bit,vLLM,Multimodal,2026-09-22,mit,false,false,true
+nemozxy123/Huihui-Qwen3-VL-8B-Thinking-abliterated-AWQ-W4A16,nemozxy123,8.2B,8.19,262144,perfect,gpu,93.1,87.5,96.7,100.0,100.0,38.7,5.44,16.0,34.0,4.1,AWQ-4bit,vLLM,Multimodal,2026-05-30,apache-2.0,false,false,true
+Vishva007/Qwen3-VL-8B-Instruct-W4A16-AutoRound-AWQ,vishva007,8.2B,8.19,262144,perfect,gpu,92.3,86.0,96.7,100.0,100.0,38.7,5.44,16.0,34.0,4.1,AWQ-4bit,vLLM,Multimodal,2026-02-07,apache-2.0,false,false,true
+cyankiwi/Qwen3-VL-8B-Instruct-AWQ-4bit,cyankiwi,8.2B,8.19,262144,perfect,gpu,92.3,86.0,96.7,100.0,100.0,38.7,5.44,16.0,34.0,4.1,AWQ-4bit,vLLM,Multimodal,2025-10-14,apache-2.0,false,false,true
+(code 0)

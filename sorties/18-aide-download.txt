@@ -1,0 +1,98 @@
+$ llmfit download --help
+Download a GGUF model from HuggingFace for use with llama.cpp.
+
+Accepts a HuggingFace repo ID, a search query, or a known model name.
+Automatically selects the best quantization that fits your hardware unless
+--quant is specified. Use --list to browse available files without downloading.
+
+PRECONDITIONS:
+  Network access to huggingface.co. Hardware detection runs for auto quant
+  selection (override with --budget or --quant).
+
+SIDE EFFECTS:
+  Downloads a GGUF file to the local model cache directory
+  (~/.cache/llmfit/models/ or platform equivalent).
+  Pass --output-dir to write to a different location (e.g. a shared NFS volume).
+
+EXIT CODES:
+  0  Success
+  1  Model/repo not found, no GGUF files available, network error, or
+     download failure
+
+AGENT USAGE:
+  No --json support. Parse stdout for progress and completion messages.
+  Use --list to enumerate available quantizations before downloading.
+
+Usage: llmfit download [OPTIONS] <MODEL>
+
+Arguments:
+  <MODEL>
+          Model to download. Can be: - HuggingFace repo (e.g. "bartowski/Llama-3.1-8B-Instruct-GGUF") - Search query (e.g. "llama 8b") - Known model name (e.g. "llama-3.1-8b-instruct")
+
+Options:
+  -q, --quant <QUANT>
+          Specific GGUF quantization to download (e.g. "Q4_K_M", "Q8_0"). If omitted, selects the best quantization that fits your hardware
+
+      --budget <GB>
+          Maximum memory budget in GB for quantization selection
+
+      --list
+          List available GGUF files in the repo without downloading
+
+      --output-dir <PATH>
+          Override the destination directory for the downloaded GGUF file. Defaults to the platform-specific models cache (~/.cache/llmfit/models/ or equivalent)
+
+      --json
+          Output results as JSON (for tool integration). doctor, download, hf-search, run, serve and update refuse it. On fit, recommend, info, concurrency, plan and storage, the display strings and Rust variant names in fit_level, run_mode, runtime and capabilities are deprecated: see --codes
+
+      --codes
+          With JSON output from fit, recommend, info, concurrency, plan or storage, print machine codes for fit_level, run_mode, runtime and capabilities, as the REST API and MCP do. The display text stays under fit_label, run_mode_label, target_fit_label and runtime_label. Codes become the default in the next major release
+
+      --csv
+          Output results as CSV (for spreadsheet / data analysis). Applies to fit, recommend and cluster plan; other commands refuse it
+
+      --memory <SIZE>
+          Override GPU VRAM size (e.g. "32G", "32000M", "1.5T"). Useful when GPU memory autodetection fails
+
+      --memory-percent <PERCENT>
+          Use this percentage of detected GPU VRAM (e.g. "90", "87.5"). Applies to every detected GPU. Requires detected VRAM
+
+      --ram <SIZE>
+          Override system RAM (e.g. "64G", "128000M", "1T"). Useful for evaluating model fit against target hardware
+
+      --ram-percent <PERCENT>
+          Use this percentage of detected system RAM (e.g. "80", "87.5"). On unified-memory systems this also caps GPU VRAM
+
+      --cpu-cores <CORES>
+          Override detected CPU core count. Useful for evaluating model fit against target hardware
+
+      --profile <NAME|PATH>
+          Score models against a hardware profile instead of this machine: a profile name (see `llmfit hardware list`) or a path to a profile JSON file. A profile describes a whole machine — capacity, unified memory, memory bandwidth, fp16 throughput — so it replaces the single-field overrides rather than combining with them. Rejected by `doctor`, which reports this machine's own detection. Also rejected with `--cluster`: a single-machine profile applied to aggregate cluster specs describes hardware that does not exist
+
+      --llama-cpp-path <PATH>
+          Directory containing llama.cpp binaries (`llama-cli`, `llama-server`). Overrides LLAMA_CPP_PATH for this invocation when the directory exists
+
+      --max-context <TOKENS>
+          Cap context length used for memory estimation (tokens). Falls back to OLLAMA_CONTEXT_LENGTH if not set
+
+      --agent-turns <N>
+          Size memory for an agent loop: the number of tool turns the transcript is expected to absorb. Every turn appends a call and its result, so the KV cache grows while the weights stay put. Use with `--agent-turn-tokens`; the context estimated is the default base plus turns x tokens, and the assumption is printed on stderr. Cannot be combined with `--max-context`
+
+      --agent-turn-tokens <TOKENS>
+          Tokens one agent tool turn appends to the transcript (the call plus its result). Use with `--agent-turns`
+
+      --tui
+          Force the interactive TUI, ignoring any subcommand or output flags. Useful in Docker where a baked-in CMD would otherwise run a subcommand: docker run --rm -it ghcr.io/alexsjones/llmfit --tui
+
+      --no-dashboard
+          Do not auto-start the background dashboard server
+
+      --cluster
+          Use cluster configuration for memory/GPU detection. Overrides local hardware detection with aggregated cluster resources
+
+      --no-cluster
+          Skip cluster detection even if a cluster config exists. Suppresses the "cluster config detected" hint message
+
+  -h, --help
+          Print help (see a summary with '-h')
+(code 0)

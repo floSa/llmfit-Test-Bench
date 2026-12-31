@@ -1,0 +1,3 @@
+$ llmfit --memory 16380M plan google/gemma-4-26B-A4B-it --context 4096 --quant Q4_K_M --target-tps 40
+Error: No feasible run path found for this configuration
+(code 1)

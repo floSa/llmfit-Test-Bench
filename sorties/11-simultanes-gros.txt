@@ -1,0 +1,29 @@
+$ llmfit --memory 16380M concurrency google/gemma-4-26B-A4B-it --quant IQ4_XS --kv-quant q8_0 --users 4
+
+=== System Specifications ===
+CPU: AMD Ryzen 5 9600X 6-Core Processor (12 cores)
+Total RAM: 31.35 GB
+Available RAM: 12.57 GB
+RAM Bandwidth: ~51 GB/s (measured)
+Backend: CUDA
+GPU: NVIDIA GeForce RTX 4060 Ti (16.00 GB VRAM, CUDA)
+  PCIe: Gen4 x8 (max Gen4 x8)
+
+
+Concurrent-session capacity - google/gemma-4-26B-A4B-it
+  pool 16.0 GB | weights+overhead 13.5 GB resident | 2.5 GB for KV | quant IQ4_XS | KV q8_0
+  native context 256k
+
+    context  clamp     KV/session  sessions
+         4k               0.50 GB         5
+         8k               1.00 GB         2
+        16k               1.99 GB         1
+        32k               3.98 GB         0
+        64k               7.97 GB         0
+       128k              15.94 GB         0
+       256k              31.88 GB         0
+
+  4 concurrent sessions fit up to a 4k context.
+
+  Memory-capacity ceiling (sessions resident), not a throughput figure under load.
+(code 0)

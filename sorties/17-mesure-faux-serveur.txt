@@ -1,0 +1,22 @@
+$ llmfit bench faux-modele --provider llamacpp --url http://127.0.0.1:18790 --runs 2
+
+  Warming up...  Run 1/2...  Run 2/2...
+
+  === Benchmark Results ===
+  Model:    faux-modele
+  Provider: llamacpp
+  Runs:     2
+
+  TPS:      99.6 avg  (99.6 min / 99.7 max)
+  prompt eval: n/a
+  Latency:  502 ms avg
+  Output:   50 tokens avg
+
+  Run  TPS      prompt eval  Latency  Tokens
+  ───  ───────  ───────────  ───────  ──────
+    1    99.7           n/a    502 ms     50
+    2    99.6           n/a    502 ms     50
+
+
+  Results saved locally (2 submission(s) pending). Contribute them any time with `llmfit bench --share`.
+(code 0)

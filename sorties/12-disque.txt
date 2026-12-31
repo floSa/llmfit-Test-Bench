@@ -1,0 +1,18 @@
+$ llmfit --memory 16380M storage --keep 3
+Library: 3 of 3 requested models (16238 eligible; highest score)
+╭───────────────────────────────────────────────────────────┬────────────────┬─────────┬───────────┬───────┬───────────╮
+│ Model                                                     │ Quant          │ Fit     │ Runtime   │ Score │ Disk (GB) │
+├───────────────────────────────────────────────────────────┼────────────────┼─────────┼───────────┼───────┼───────────┤
+│ Sohailhosseini/Qwen3.5-9B-DeepSeek-V4-Flash-AWQ-W4A16     │ AWQ-4bit       │ Perfect │ vLLM      │ 93.8  │ 4.10      │
+│ letechlead/MiMo-V2.6-Distill-Qwen-9B-INT4-W4A16-AutoRound │ AutoRound-4bit │ Perfect │ vLLM      │ 93.8  │ 4.10      │
+│ saidutta69/DeepSeek-R1-Qwen3-8B-heretic                   │ Q8_0           │ Good    │ llama.cpp │ 93.5  │ 8.60      │
+╰───────────────────────────────────────────────────────────┴────────────────┴─────────┴───────────┴───────┴───────────╯
+Library weights: 16.81 GB
+OS/apps reserve: 100.00 GB
+Scratch: 8.60 GB
+Required: 125.41 GB
+Capacity target (15% free): 147.54 GB
+Minimum SSD: 256 GB
+Suggested SSD: 256 GB
+Estimated weights in decimal GB for one library copy used sequentially. Actual artifacts, auxiliary files, and runtime caches may differ. Automatic scratch covers one additional download as large as the largest selected model. Reserve and free headroom are planning allowances; current disk usage is not measured.
+(code 0)

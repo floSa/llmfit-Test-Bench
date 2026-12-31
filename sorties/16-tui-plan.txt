@@ -1,0 +1,42 @@
+┌ llmfit ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CPU: AMD Ryzen 5 9600X 6-Core Processor (12 cores)  │  RAM: 12.7 GB avail / 31.3 GB total (WSL)  │  GPU: NVIDIA GeForce RTX 4060 Ti (16.0 GB, CUDA)                    │
+│ Ollama: ✗  │  MLX: ✗  │  llama.cpp: ✗ (not in PATH, set LLAMA_CPP_PATH)  │  Docker: ✗  │  LM Studio: ✗  │  vLLM: ✗  │  RamaLama: ✗                                     │
+│ 3860 models hidden (incompatible backend)                                                                                                                              │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌ Search ────────────────────┐┌ Providers (P) ─┐┌ Use Case (U) ──┐┌ Caps (C) ────┐┌ Sort [s] ──────┐┌ Fit[f] Filter[F] ┐┌ Avail [a] ───────┐┌ TP [T] ────┐┌ Theme [t] ───┐
+│google/gemma-4-26B-A4B-it   ││ All            ││ All            ││ All          ││ Score ↓        ││All               ││All               ││All         ││ Default      │
+└────────────────────────────┘└────────────────┘└────────────────┘└──────────────┘└────────────────┘└──────────────────┘└──────────────────┘└────────────┘└──────────────┘
+┌ Plan: google/gemma-4-26B-A4B-it ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                                                                                                        │
+│  Model: google/gemma-4-26B-A4B-it                                                                                                                                      │
+│  Note: Estimate-based using current llmfit fit/speed heuristics.                                                                                                       │
+│                                                                                                                                                                        │
+│  Inputs (editable)                                                                                                                                                     │
+│  Context:    8192 tokens                                                                                                                                               │
+│  Quant:      Q4_K_M                                                                                                                                                    │
+│  KV Quant:   <fp16>  (fp16, fp8, q8_0, q4_0, tq)                                                                                                                       │
+│  Target TPS: <none> tok/s                                                                                                                                              │
+│                                                                                                                                                                        │
+│  Active KV: fp16                                                                                                                                                       │
+│                                                                                                                                                                        │
+│  Minimum Hardware                                                                                                                                                      │
+│  VRAM: 16.3 GB   RAM: 8.0 GB   CPU: 4 cores                                                                                                                            │
+│                                                                                                                                                                        │
+│  Recommended Hardware                                                                                                                                                  │
+│  VRAM: 24.0 GB   RAM: 12.0 GB   CPU: 8 cores                                                                                                                           │
+│                                                                                                                                                                        │
+│  Run Paths                                                                                                                                                             │
+│  - GPU: yes  tps=22.2  fit=Too Tight                                                                                                                                   │
+│  - CPU offload: yes  tps=16.5  fit=Too Tight                                                                                                                           │
+│  - CPU-only: yes  tps=6.0  fit=Too Tight                                                                                                                               │
+│                                                                                                                                                                        │
+│  Upgrade Deltas                                                                                                                                                        │
+│  - +3.2 GB VRAM -> Good                                                                                                                                                │
+│  - +11.2 GB VRAM -> Perfect                                                                                                                                            │
+│                                                                                                                                                                        │
+│  KV Cache Alternatives                                                                                                                                                 │
+│  kv          kv (GB)      total    savings                                                                                                                             │
+│  fp16           1.88      16.31          -                                                                                                                             │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+ PLAN   Tab/↑↓:field  ←/→:cursor  type:edit  Backspace/Delete  Ctrl-U:clear  Esc:close

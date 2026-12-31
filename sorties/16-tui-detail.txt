@@ -1,0 +1,42 @@
+┌ llmfit ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CPU: AMD Ryzen 5 9600X 6-Core Processor (12 cores)  │  RAM: 12.7 GB avail / 31.3 GB total (WSL)  │  GPU: NVIDIA GeForce RTX 4060 Ti (16.0 GB, CUDA)                    │
+│ Ollama: ✗  │  MLX: ✗  │  llama.cpp: ✗ (not in PATH, set LLAMA_CPP_PATH)  │  Docker: ✗  │  LM Studio: ✗  │  vLLM: ✗  │  RamaLama: ✗                                     │
+│ 3860 models hidden (incompatible backend)                                                                                                                              │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌ Search ────────────────────┐┌ Providers (P) ─┐┌ Use Case (U) ──┐┌ Caps (C) ────┐┌ Sort [s] ──────┐┌ Fit[f] Filter[F] ┐┌ Avail [a] ───────┐┌ TP [T] ────┐┌ Theme [t] ───┐
+│google/gemma-4-26B-A4B-it   ││ All            ││ All            ││ All          ││ Score ↓        ││All               ││All               ││All         ││ Default      │
+└────────────────────────────┘└────────────────┘└────────────────┘└──────────────┘└────────────────┘└──────────────────┘└──────────────────┘└────────────┘└──────────────┘
+┌ google/gemma-4-26B-A4B-it ─────────────────────────────────────────────────────────────────┐┌ 📦 Downloads & Notes ────────────────────────────────────────────────────┐
+│                                                                                            ││                                                                          │
+│  Model:       google/gemma-4-26B-A4B-it                                                    ││  ── GGUF Downloads ──                                                    │
+│  Provider:    Google                                                                       ││                                                                          │
+│  Parameters:  25.8B                                                                        ││  📦 unsloth     hf.co/unsloth/gemma-4-26B-A4B-it-GGUF                    │
+│  Quantization: Q4_K_M                                                                      ││  📦 ggml-org    hf.co/ggml-org/gemma-4-26B-A4B-it-GGUF                   │
+│  Best Quant:   IQ4_XS (for this hardware)                                                  ││  📦 mradermacherhf.co/mradermacher/gemma-4-26B-A4B-it-GGUF               │
+│  Context:     262144 tokens                                                                ││                                                                          │
+│  Use Case:    Multimodal, vision and text                                                  ││  llmfit download \                                                       │
+│  Category:    Multimodal                                                                   ││    unsloth/gemma-4-26B-A4B-it-GGUF \                                     │
+│  Capabilities: Vision, Tool Use                                                            ││    --quant IQ4_XS                                                        │
+│  Released:    2026-03-11                                                                   ││                                                                          │
+│  License:     apache-2.0                                                                   ││  ── Notes ──                                                             │
+│  Runtime:     llama.cpp (baseline est. ~24.3 tok/s)                                        ││                                                                          │
+│  Installed:   - No runtime detected                                                        ││  Context capped at 8192 tokens for estimation (model supports up to      │
+│                                                                                            ││262144; use --max-context to override)                                    │
+│  ── Score Breakdown ──                                                                     ││  GPU: all MoE experts loaded into VRAM                                   │
+│                                                                                            ││  MoE: all 128 experts in VRAM at IQ4_XS (15.4 GB)                        │
+│  Overall:     68.6 / 100                                                                   ││  Best quantization for hardware: IQ4_XS (model default: Q4_K_M)          │
+│  Quality:     70  Speed: 61  Fit: 43  Context: 100                                         ││  Baseline estimated speed: 24.3 tok/s                                    │
+│  Baseline Est:24.3 tok/s                                                                   ││                                                                          │
+│  Confidence:  estimated                                                                    ││                                                                          │
+│  Trade-off:   beaten by Sohailhosseini/Qwen3.5-9B-DeepSeek-V4-Flash-AWQ-W4A16: quality +19,││                                                                          │
+│1.6× faster, 10.8 GB less memory                                                            ││                                                                          │
+│  Prefill:     not estimated                                                                ││                                                                          │
+│                                                                                            ││                                                                          │
+│  ── MoE Architecture ──                                                                    ││                                                                          │
+│                                                                                            ││                                                                          │
+│  Experts:     8 active / 128 total per token                                               ││                                                                          │
+│  Active VRAM: 2.4 GB  (vs 13.2 GB full model)                                              ││                                                                          │
+│  Strategy:    All experts loaded in VRAM (optimal)                                         ││                                                                          │
+└────────────────────────────────────────────────────────────────────────────────────────────┘└──────────────────────────────────────────────────────────────────────────┘
+
+ NORMAL  S:simulate  A:config  b:benchmarks  I:live-bench  K:cluster  h:help  Enter:table  /:search  f:fit  F:filter  s:sort  P:providers  U:use cases  C:caps  R:runtime

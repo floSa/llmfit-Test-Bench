@@ -1,0 +1,8 @@
+$ llmfit --memory 16380M --csv recommend --license apache-2.0 --use-case coding -n 5
+name,provider,parameter_count,params_billion,context_length,fit_level,run_mode,score,score_quality,score_speed,score_fit,score_context,estimated_tps,memory_required_gb,memory_available_gb,utilization_pct,disk_size_gb,best_quant,runtime,use_case,release_date,license,is_moe,installed,runnable
+Sharunkrish/WhiteRabbitNeo-2.5-Qwen-2.5-Coder-7B-AWQ,sharunkrish,7.6B,7.62,32768,perfect,gpu,93.0,86.0,100.0,100.0,100.0,41.6,4.48,16.0,28.0,3.81,AWQ-4bit,vLLM,Coding,2026-10-09,apache-2.0,false,false,true
+Orion-zhen/Qwen2.5-Coder-7B-Instruct-AWQ,orion-zhen,7.6B,7.62,32768,perfect,gpu,92.9,85.7,100.0,100.0,100.0,41.6,4.48,16.0,28.0,3.81,AWQ-4bit,vLLM,Coding,2024-09-20,apache-2.0,false,false,true
+Qwen/Qwen2.5-Coder-7B-Instruct-GPTQ-Int4,Alibaba,7.6B,7.62,32768,perfect,gpu,92.9,85.7,100.0,100.0,100.0,41.6,4.48,16.0,28.0,3.81,GPTQ-Int4,vLLM,Coding,2024-09-20,apache-2.0,false,false,true
+smoky1496/SpawnPoint-Coder-7B-AWQ,smoky1496,7.6B,7.62,32768,perfect,gpu,92.0,84.0,100.0,100.0,100.0,41.6,4.48,16.0,28.0,3.81,AWQ-4bit,vLLM,Coding,2026-10-09,apache-2.0,false,false,true
+pragmaticcs/Triumvirate-Qwopus-MiMo-Ornith-9B-Coder-W4A16-AWQ,pragmaticcs,9.0B,8.95,262144,perfect,gpu,91.9,88.5,88.5,100.0,100.0,35.4,5.67,16.0,35.4,4.48,AWQ-4bit,vLLM,Coding,2026-11-20,apache-2.0,false,false,true
+(code 0)

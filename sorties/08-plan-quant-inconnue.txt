@@ -1,0 +1,3 @@
+$ llmfit --memory 16380M plan google/gemma-4-26B-A4B-it --context 16384 --quant UD-IQ4_XS
+Error: Unsupported quantization 'UD-IQ4_XS'.
+(code 1)

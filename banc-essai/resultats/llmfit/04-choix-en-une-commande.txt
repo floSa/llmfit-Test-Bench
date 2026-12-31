@@ -1,0 +1,27 @@
+$ llmfit --memory 16380M fit --providers Google,Alibaba --tool-use --perfect --sort date -n 5
+
+=== System Specifications ===
+CPU: AMD Ryzen 5 9600X 6-Core Processor (12 cores)
+Total RAM: 31.35 GB
+Available RAM: 21.28 GB
+RAM Bandwidth: ~59 GB/s (measured)
+Backend: CUDA
+GPU: NVIDIA GeForce RTX 4060 Ti (16.00 GB VRAM, CUDA)
+  PCIe: Gen4 x8 (max Gen4 x8)
+
+(3860 models hidden — incompatible backend)
+
+=== Model Compatibility Analysis ===
+Found 5 compatible model(s)
+
+╭────────────┬───────────────────────┬──────────┬──────┬───────┬────────────┬───────┬──────┬───────────┬──────┬───────┬──────────┬─────────────╮
+│ Status     │ Model                 │ Provider │ Size │ Score │ tok/s est. │ Quant │ Conf │ Runtime   │ Mode │ Mem % │ Context  │ Added to HF │
+├────────────┼───────────────────────┼──────────┼──────┼───────┼────────────┼───────┼──────┼───────────┼──────┼───────┼──────────┼─────────────┤
+│ 🟢 Perfect │ google/gemma-4-E4B-it │ Google   │ 8.0B │ 85    │ 19.8       │ Q8_0  │ est  │ llama.cpp │ GPU  │ 56.1% │ 131k→91k │ 2026-03-02  │
+│ 🟢 Perfect │ google/gemma-4-E2B-it │ Google   │ 5.1B │ 84    │ 30.9       │ Q8_0  │ est  │ llama.cpp │ GPU  │ 36.2% │ 131k     │ 2026-03-02  │
+│ 🟢 Perfect │ Qwen/Qwen3.5-2B       │ Alibaba  │ 2.3B │ 80    │ 69.7       │ Q8_0  │ est  │ llama.cpp │ GPU  │ 17.6% │ 262k     │ 2026-02-28  │
+│ 🟢 Perfect │ Qwen/Qwen3.5-0.8B     │ Alibaba  │ 873M │ 73    │ 181.4      │ Q8_0  │ est  │ llama.cpp │ GPU  │ 9.1%  │ 262k     │ 2026-02-28  │
+│ 🟢 Perfect │ Qwen/Qwen3.5-4B       │ Alibaba  │ 4.7B │ 85    │ 34.0       │ Q8_0  │ est  │ llama.cpp │ GPU  │ 33.2% │ 262k     │ 2026-02-27  │
+╰────────────┴───────────────────────┴──────────┴──────┴───────┴────────────┴───────┴──────┴───────────┴──────┴───────┴──────────┴─────────────╯
+  Note: tok/s values are baseline estimates; real runtime depends on engine/runtime.
+(code 0)

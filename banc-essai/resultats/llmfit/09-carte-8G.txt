@@ -1,0 +1,27 @@
+$ llmfit --memory 8G fit -n 5
+
+=== System Specifications ===
+CPU: AMD Ryzen 5 9600X 6-Core Processor (12 cores)
+Total RAM: 31.35 GB
+Available RAM: 21.24 GB
+RAM Bandwidth: ~56 GB/s (measured)
+Backend: CUDA
+GPU: NVIDIA GeForce RTX 4060 Ti (8.00 GB VRAM, CUDA)
+  PCIe: Gen4 x8 (max Gen4 x8)
+
+(3860 models hidden — incompatible backend)
+
+=== Model Compatibility Analysis ===
+Found 5 compatible model(s)
+
+╭─────────────┬──────────────────────────────────────────────────────────────┬────────────────┬───────┬───────┬────────────┬────────────────┬──────┬───────────┬──────┬───────┬───────────┬─────────────╮
+│ Status      │ Model                                                        │ Provider       │ Size  │ Score │ tok/s est. │ Quant          │ Conf │ Runtime   │ Mode │ Mem % │ Context   │ Added to HF │
+├─────────────┼──────────────────────────────────────────────────────────────┼────────────────┼───────┼───────┼────────────┼────────────────┼──────┼───────────┼──────┼───────┼───────────┼─────────────┤
+│ 🟢 Perfect  │ Sohailhosseini/Qwen3.5-9B-DeepSeek-V4-Flash-AWQ-W4A16        │ sohailhosseini │ 8.2B  │ 94    │ 38.6       │ AWQ-4bit       │ est  │ vLLM      │ GPU  │ 57.2% │ 262k→115k │ 2026-08-21  │
+│ 🟡 Good     │ letechlead/MiMo-V2.6-Distill-Qwen-9B-INT4-W4A16-AutoRound    │ letechlead     │ 8.2B  │ 94    │ 38.6       │ AutoRound-4bit │ est  │ vLLM      │ GPU  │ 66.5% │ 262k→28k  │ 2026-09-22  │
+│ 🟡 Good     │ nemozxy123/Huihui-Qwen3-VL-8B-Thinking-abliterated-AWQ-W4A16 │ nemozxy123     │ 8.2B  │ 93    │ 38.7       │ AWQ-4bit       │ est  │ vLLM      │ GPU  │ 68.0% │ 262k→25k  │ 2026-05-30  │
+│ 🟢 Perfect  │ Sharunkrish/WhiteRabbitNeo-2.5-Qwen-2.5-Coder-7B-AWQ         │ sharunkrish    │ 7.6B  │ 93    │ 41.6       │ AWQ-4bit       │ est  │ vLLM      │ GPU  │ 56.0% │ 32k       │ 2026-10-09  │
+│ 🟠 Marginal │ divagr1925/Qwen3.5-4B-Qwenputer-Filesystem                   │ divagr1925     │ 11.1B │ 93    │ 28.5       │ Q4_K_M         │ est  │ llama.cpp │ GPU  │ 85.5% │ 262k→32k  │ 2026-10-20  │
+╰─────────────┴──────────────────────────────────────────────────────────────┴────────────────┴───────┴───────┴────────────┴────────────────┴──────┴───────────┴──────┴───────┴───────────┴─────────────╯
+  Note: tok/s values are baseline estimates; real runtime depends on engine/runtime.
+(code 0)

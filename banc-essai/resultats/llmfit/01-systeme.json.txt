@@ -1,0 +1,47 @@
+$ llmfit --json system
+{
+  "providers": {
+    "llama.cpp": {
+      "available": false,
+      "binary_style": "separate",
+      "detection_hint": "not in PATH, set LLAMA_CPP_PATH",
+      "llama_cli_path": null,
+      "llama_server_path": null,
+      "server_running": false
+    }
+  },
+  "system": {
+    "available_ram_gb": 21.31,
+    "backend": "CUDA",
+    "cpu_cores": 12,
+    "cpu_name": "AMD Ryzen 5 9600X 6-Core Processor",
+    "gpu_available_gb": 14.62,
+    "gpu_count": 1,
+    "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+    "gpu_vram_gb": 16.0,
+    "gpus": [
+      {
+        "backend": "CUDA",
+        "count": 1,
+        "free_vram_gb": 14.62,
+        "memory_bandwidth_gbps": 288.0,
+        "name": "NVIDIA GeForce RTX 4060 Ti",
+        "pcie_links": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "unified_memory": false,
+        "vram_gb": 16.0
+      }
+    ],
+    "has_gpu": true,
+    "total_ram_gb": 31.35,
+    "unified_memory": false
+  }
+}
+(code 0)

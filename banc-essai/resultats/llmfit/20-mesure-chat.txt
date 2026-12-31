@@ -1,0 +1,23 @@
+$ llmfit bench Qwen/Qwen3.5-4B --provider llamacpp --url http://127.0.0.1:18791 --runs 3
+
+  Warming up...  Run 1/3...  Run 2/3...  Run 3/3...
+
+  === Benchmark Results ===
+  Model:    Qwen/Qwen3.5-4B
+  Provider: llamacpp
+  Runs:     3
+
+  TPS:      72.2 avg  (70.0 min / 73.9 max)
+  prompt eval: n/a
+  Latency:  4158 ms avg
+  Output:   300 tokens avg
+
+  Run  TPS      prompt eval  Latency  Tokens
+  ───  ───────  ───────────  ───────  ──────
+    1    73.9           n/a   4061 ms    300
+    2    72.7           n/a   4127 ms    300
+    3    70.0           n/a   4288 ms    300
+
+
+  Results saved locally (1 submission(s) pending). Contribute them any time with `llmfit bench --share`.
+modèle chat ; carte avant 1369 Mio ; chargé +5291 Mio ; après la mesure +5297 Mio

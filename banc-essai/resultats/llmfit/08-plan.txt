@@ -1,0 +1,55 @@
+$ llmfit --memory 16380M plan google/gemma-4-26B-A4B-it --context 16384 --quant IQ4_XS --kv-quant q8_0
+
+=== System Specifications ===
+CPU: AMD Ryzen 5 9600X 6-Core Processor (12 cores)
+Total RAM: 31.35 GB
+Available RAM: 21.33 GB
+RAM Bandwidth: ~58 GB/s (measured)
+Backend: CUDA
+GPU: NVIDIA GeForce RTX 4060 Ti (16.00 GB VRAM, CUDA)
+  PCIe: Gen4 x8 (max Gen4 x8)
+
+
+=== Hardware Planning Estimate ===
+Model: google/gemma-4-26B-A4B-it
+Provider: Google
+Context: 16384
+Quantization: IQ4_XS
+Disk (est): 13.94 GB (weights only)
+KV cache: q8_0
+Note: Estimate-based output using current llmfit fit/speed heuristics; not an exact benchmark.
+
+Minimum Hardware:
+  VRAM: 15.5 GB
+  RAM: 8.0 GB
+  CPU Cores: 4
+
+Recommended Hardware:
+  VRAM: 24.0 GB
+  RAM: 12.0 GB
+  CPU Cores: 8
+
+Feasible Run Paths:
+  GPU: Yes
+    min: VRAM=15.5 GB RAM=8.0 GB cores=4
+    est speed: 24.3 tok/s
+  CPU offload: Yes
+    min: VRAM=2.0 GB RAM=15.5 GB cores=4
+    est speed: 18.7 tok/s
+  CPU-only: Yes
+    min: VRAM=n/a RAM=15.5 GB cores=4
+    est speed: 5.0 tok/s
+
+Upgrade Deltas:
+  +2.2 GB VRAM -> Good
+  +9.8 GB VRAM -> Perfect
+
+KV Cache Alternatives:
+  kv          kv (GB)      total    savings  notes
+  fp16           3.75      17.23          -  
+  fp8            1.88      15.35       -50%  vLLM and llama.cpp builds with fp8 KV support
+  q8_0           1.99      15.47       -47%  llama.cpp --cache-type-k q8_0 --cache-type-v q8_0
+  q4_0           1.05      14.53       -72%  llama.cpp --cache-type-k q4_0 --cache-type-v q4_0 (quality drop)
+  tq             0.64      14.12       -83%  Experimental: not in upstream vLLM, see 0xSero/turboquant
+
+(code 0)

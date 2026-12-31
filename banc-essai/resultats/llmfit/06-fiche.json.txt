@@ -1,0 +1,131 @@
+$ llmfit --memory 16380M --json info google/gemma-4-26B-A4B-it
+{
+  "models": [
+    {
+      "best_quant": "IQ4_XS",
+      "capabilities": [
+        "Vision",
+        "Tool Use"
+      ],
+      "capability_ids": [
+        "vision",
+        "tool_use"
+      ],
+      "category": "Multimodal",
+      "context_length": 262144,
+      "disk_size_gb": 13.94,
+      "effective_context_length": 8192,
+      "estimate_basis": {
+        "assumed_context": 8192,
+        "ddr_bandwidth_gbps": null,
+        "efficiency": 0.55,
+        "gpu_bandwidth_gbps": 288.0,
+        "local_calibration": null,
+        "method": "gpu_bandwidth_roofline"
+      },
+      "estimate_confidence": "estimated",
+      "estimate_confidence_label": "estimated",
+      "estimated_tps": 24.3,
+      "fit_label": "Marginal",
+      "fit_level": "Marginal",
+      "format": "gguf",
+      "gguf_sources": [
+        {
+          "provider": "unsloth",
+          "repo": "unsloth/gemma-4-26B-A4B-it-GGUF"
+        },
+        {
+          "provider": "ggml-org",
+          "repo": "ggml-org/gemma-4-26B-A4B-it-GGUF"
+        },
+        {
+          "provider": "mradermacher",
+          "repo": "mradermacher/gemma-4-26B-A4B-it-GGUF"
+        }
+      ],
+      "installed": false,
+      "is_moe": true,
+      "layout_refusal": null,
+      "license": "apache-2.0",
+      "measured_tps": null,
+      "memory_available_gb": 16.0,
+      "memory_required_gb": 15.35,
+      "moe_offloaded_gb": null,
+      "name": "google/gemma-4-26B-A4B-it",
+      "notes": [
+        "Context capped at 8192 tokens for estimation (model supports up to 262144; use --max-context to override)",
+        "GPU: all MoE experts loaded into VRAM",
+        "MoE: all 128 experts in VRAM at IQ4_XS (15.4 GB)",
+        "Best quantization for hardware: IQ4_XS (model default: Q4_K_M)",
+        "Baseline estimated speed: 24.3 tok/s"
+      ],
+      "ollama_name": "gemma4:26b",
+      "parameter_count": "25.8B",
+      "params_b": 25.81,
+      "pp_size": null,
+      "prefill_tps": null,
+      "provider": "Google",
+      "quantization": "Q4_K_M",
+      "release_date": "2026-03-11",
+      "run_mode": "GPU",
+      "run_mode_label": "GPU",
+      "runnable": true,
+      "runtime": "llama.cpp",
+      "runtime_label": "llama.cpp",
+      "score": 68.6,
+      "score_components": {
+        "context": 100.0,
+        "fit": 43.0,
+        "quality": 70.0,
+        "speed": 60.7
+      },
+      "supports_tp": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "total_memory_gb": 15.35,
+      "tp_size": null,
+      "ttft_ms": null,
+      "usable_context": 9603,
+      "use_case": "Multimodal, vision and text",
+      "utilization_pct": 96.0,
+      "verify_command": "llama-bench -m <path-to-IQ4_XS-gguf> -ngl 99 -p 512 -n 128"
+    }
+  ],
+  "system": {
+    "available_ram_gb": 21.38,
+    "backend": "CUDA",
+    "cpu_cores": 12,
+    "cpu_name": "AMD Ryzen 5 9600X 6-Core Processor",
+    "gpu_available_gb": null,
+    "gpu_count": 1,
+    "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+    "gpu_vram_gb": 16.0,
+    "gpus": [
+      {
+        "backend": "CUDA",
+        "count": 1,
+        "free_vram_gb": null,
+        "memory_bandwidth_gbps": 288.0,
+        "name": "NVIDIA GeForce RTX 4060 Ti",
+        "pcie_links": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "unified_memory": false,
+        "vram_gb": 16.0
+      }
+    ],
+    "has_gpu": true,
+    "total_ram_gb": 31.35,
+    "unified_memory": false
+  }
+}
+(code 0)

@@ -1,3 +1,8 @@
-bin/
-.maison/
+# Programme installé et ses fichiers
+donnees/
 __pycache__/
+# Consignes de travail, propres à la machine
+kit/
+CLAUDE.md
+AGENTS.md
+.claude/

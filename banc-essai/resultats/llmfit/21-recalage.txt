@@ -1,0 +1,12 @@
+== mesures enregistrées : aucune
+saidutta69/DeepSeek-R1-Qwen3-8B-heretic | Q8_0 | 19.3 jetons/s | estimated
+google/gemma-4-E4B-it | Q8_0 | 19.8 jetons/s | estimated
+Qwen/Qwen3.5-4B | Q8_0 | 34.0 jetons/s | estimated
+google/gemma-4-26B-A4B-it | IQ4_XS | 24.3 jetons/s | estimated
+plan de Qwen3.5 4B en Q4_K_M :    est speed: 68.0 tok/s
+== mesures enregistrées : une, Qwen3.5 4B en Q4_K_M
+saidutta69/DeepSeek-R1-Qwen3-8B-heretic | Q8_0 | 41.1 jetons/s | calibrated
+google/gemma-4-E4B-it | Q8_0 | 42.1 jetons/s | calibrated
+Qwen/Qwen3.5-4B | Q8_0 | 72.2 jetons/s | measured (this machine)
+google/gemma-4-26B-A4B-it | IQ4_XS | 51.5 jetons/s | calibrated
+plan de Qwen3.5 4B en Q4_K_M :    est speed: 68.0 tok/s

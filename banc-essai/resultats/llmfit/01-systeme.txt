@@ -1,0 +1,12 @@
+$ llmfit system
+
+=== System Specifications ===
+CPU: AMD Ryzen 5 9600X 6-Core Processor (12 cores)
+Total RAM: 31.35 GB
+Available RAM: 21.45 GB
+RAM Bandwidth: ~58 GB/s (measured)
+Backend: CUDA
+GPU: NVIDIA GeForce RTX 4060 Ti (16.00 GB VRAM, 14.62 GB free, CUDA)
+  PCIe: Gen4 x8 (max Gen4 x8)
+
+(code 0)

@@ -1,0 +1,32 @@
+$ llmfit --memory 16380M fit --sort tps -n 10
+
+=== System Specifications ===
+CPU: AMD Ryzen 5 9600X 6-Core Processor (12 cores)
+Total RAM: 31.35 GB
+Available RAM: 21.22 GB
+RAM Bandwidth: ~58 GB/s (measured)
+Backend: CUDA
+GPU: NVIDIA GeForce RTX 4060 Ti (16.00 GB VRAM, CUDA)
+  PCIe: Gen4 x8 (max Gen4 x8)
+
+(3860 models hidden — incompatible backend)
+
+=== Model Compatibility Analysis ===
+Found 10 compatible model(s)
+
+╭────────────┬───────────────────────────────────────────────────────┬────────────────────────────────┬──────┬───────┬────────────┬───────┬──────┬───────────┬──────┬───────┬─────────┬─────────────╮
+│ Status     │ Model                                                 │ Provider                       │ Size │ Score │ tok/s est. │ Quant │ Conf │ Runtime   │ Mode │ Mem % │ Context │ Added to HF │
+├────────────┼───────────────────────────────────────────────────────┼────────────────────────────────┼──────┼───────┼────────────┼───────┼──────┼───────────┼──────┼───────┼─────────┼─────────────┤
+│ 🟢 Perfect │ NuclearDorfus/Shitstral-4-41K-A41K                    │ nucleardorfus                  │ 41K  │ 63    │ 2746582.0  │ Q8_0  │ est  │ llama.cpp │ GPU  │ 3.1%  │ 16      │ 2026-11-27  │
+│ 🟢 Perfect │ optimum-intel-internal-testing/tiny-GptOssForCausalLM │ optimum-intel-internal-testing │ 3M   │ 68    │ 62627.4    │ MXFP4 │ est  │ llama.cpp │ GPU  │ 3.2%  │ 131k    │ 2025-10-21  │
+│ 🟢 Perfect │ Kipina/Valo-1-Kajo                                    │ kipina                         │ 530M │ 67    │ 17247.0    │ Q8_0  │ est  │ llama.cpp │ GPU  │ 6.4%  │ 1k      │ 2026-12-11  │
+│ 🟢 Perfect │ microsoft/Dayhoff-170M-GRS-SS-110000                  │ Microsoft                      │ 170M │ 69    │ 5225.4     │ Q8_0  │ est  │ llama.cpp │ GPU  │ 4.8%  │ 262k    │ 2026-04-03  │
+│ 🟢 Perfect │ microsoft/Dayhoff-170M-GRS-SS-122000                  │ Microsoft                      │ 170M │ 69    │ 5225.4     │ Q8_0  │ est  │ llama.cpp │ GPU  │ 4.8%  │ 262k    │ 2026-04-03  │
+│ 🟢 Perfect │ microsoft/Dayhoff-170M-GRS-SS-134000                  │ Microsoft                      │ 170M │ 69    │ 5225.4     │ Q8_0  │ est  │ llama.cpp │ GPU  │ 4.8%  │ 262k    │ 2026-04-03  │
+│ 🟢 Perfect │ microsoft/Dayhoff-170M-GRS-SS-14000                   │ Microsoft                      │ 170M │ 69    │ 5225.4     │ Q8_0  │ est  │ llama.cpp │ GPU  │ 4.8%  │ 262k    │ 2026-04-03  │
+│ 🟢 Perfect │ microsoft/Dayhoff-170M-GRS-SS-26000                   │ Microsoft                      │ 170M │ 69    │ 5225.4     │ Q8_0  │ est  │ llama.cpp │ GPU  │ 4.8%  │ 262k    │ 2026-04-03  │
+│ 🟢 Perfect │ microsoft/Dayhoff-170M-GRS-SS-38000                   │ Microsoft                      │ 170M │ 69    │ 5225.4     │ Q8_0  │ est  │ llama.cpp │ GPU  │ 4.8%  │ 262k    │ 2026-04-03  │
+│ 🟢 Perfect │ microsoft/Dayhoff-170M-GRS-SS-50000                   │ Microsoft                      │ 170M │ 69    │ 5225.4     │ Q8_0  │ est  │ llama.cpp │ GPU  │ 4.8%  │ 262k    │ 2026-04-03  │
+╰────────────┴───────────────────────────────────────────────────────┴────────────────────────────────┴──────┴───────┴────────────┴───────┴──────┴───────────┴──────┴───────┴─────────┴─────────────╯
+  Note: tok/s values are baseline estimates; real runtime depends on engine/runtime.
+(code 0)

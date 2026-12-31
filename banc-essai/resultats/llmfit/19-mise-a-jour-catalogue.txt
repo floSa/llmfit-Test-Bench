@@ -1,0 +1,27 @@
+$ llmfit update --trending 2 --downloads 0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  llmfit — Model Database Update
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Fetching 2 trending models from HuggingFace...
+  Received 2 trending text-generation models
+  Received 1 trending image-text-to-text models
+  Received 1 trending any-to-any models
+  Received 1 trending text-to-speech models
+Processing 5 unique models (fetching config.json for KV cache metadata)...
+Saving 4 cached models (4 new)...
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Added 4 new model(s) to the cache.
+  Total cached: 4
+  Cache file  : ./donnees/maison/.local/share/llmfit/hf_models_cache.json
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Run 'llmfit' or 'llmfit fit' to see results with the updated list.
+(code 0)
+$ llmfit update --status
+Cache file : ./donnees/maison/.local/share/llmfit/hf_models_cache.json
+Models     : 4
+Last update: today
+$ llmfit update --clear
+Cleared 4 cached model(s).

@@ -1,0 +1,6 @@
+[
+  {"nom": "Qwen3.5 4B", "modele": "Qwen/Qwen3.5-4B", "quant": "Q4_K_M", "contexte": 65536, "module_image_octets": 672423616, "fichier_octets": 2740937888, "essai": "chat", "memoire_mio": 5297, "vitesse": 72.2, "memoire_texte_mio": 4433},
+  {"nom": "Gemma 4 E4B", "modele": "google/gemma-4-E4B-it", "quant": "Q4_K_M", "contexte": 65536, "module_image_octets": 990372672, "fichier_octets": 4977171584, "essai": "e4b", "memoire_mio": 5179, "vitesse": 64.8, "memoire_texte_mio": 4082},
+  {"nom": "Gemma 4 26B", "quant": "IQ4_XS", "fichier_octets": 13597177568, "essai": "26b-lite", "modele": "google/gemma-4-26B-A4B-it", "contexte": 16384, "module_image_octets": 0, "memoire_mio": 13465, "vitesse": 59.6},
+  {"nom": "Gemma 4 26B, partagé avec le processeur", "quant": "Q4_K_M", "fichier_octets": 16796010624, "essai": "26b", "partage": ["--memory", "8.7G", "--ram", "14G"], "modele": "google/gemma-4-26B-A4B-it", "contexte": 16384, "module_image_octets": 0, "memoire_mio": 8393, "vitesse": 28.4}
+]

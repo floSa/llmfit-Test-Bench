@@ -1,0 +1,28 @@
+$ llmfit bench google/gemma-4-E4B-it --provider llamacpp --url http://127.0.0.1:18791 --runs 8
+
+  Warming up...  Run 1/8...  Run 2/8...  Run 3/8...  Run 4/8...  Run 5/8...  Run 6/8...  Run 7/8...  Run 8/8...
+
+  === Benchmark Results ===
+  Model:    google/gemma-4-E4B-it
+  Provider: llamacpp
+  Runs:     8
+
+  TPS:      64.8 avg  (61.9 min / 66.4 max)
+  prompt eval: n/a
+  Latency:  4388 ms avg
+  Output:   284 tokens avg
+
+  Run  TPS      prompt eval  Latency  Tokens
+  ───  ───────  ───────────  ───────  ──────
+    1    64.6           n/a   2694 ms    174
+    2    61.9           n/a   4843 ms    300
+    3    66.4           n/a   4516 ms    300
+    4    65.9           n/a   4550 ms    300
+    5    64.6           n/a   4642 ms    300
+    6    64.5           n/a   4654 ms    300
+    7    64.6           n/a   4647 ms    300
+    8    65.9           n/a   4554 ms    300
+
+
+  Results saved locally (6 submission(s) pending). Contribute them any time with `llmfit bench --share`.
+modèle e4b ; carte avant 1206 Mio ; chargé +5157 Mio ; après la mesure +5179 Mio

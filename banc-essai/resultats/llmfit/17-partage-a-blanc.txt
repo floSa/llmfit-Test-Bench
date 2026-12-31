@@ -1,0 +1,322 @@
+$ llmfit bench --share --dry-run
+
+  The following stored benchmark data would be contributed:
+
+    - Qwen/Qwen3.5-4B via llamacpp — 72.2 tok/s
+    - google/gemma-4-E4B-it via llamacpp — 55.0 tok/s
+    - google/gemma-4-26B-A4B-it via llamacpp — 59.6 tok/s
+    - Qwen/Qwen3.5-4B via llamacpp — 72.4 tok/s
+    - google/gemma-4-E4B-it via llamacpp — 64.8 tok/s
+    - google/gemma-4-E4B-it via llamacpp — 64.8 tok/s
+    - google/gemma-4-26B-A4B-it via llamacpp — 28.4 tok/s
+
+  --- ./donnees/mesures/.local/share/llmfit/benchmarks/pending/1798737891-95e2e6e0.json ---
+    {
+      "hardware": {
+        "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+        "cpuCores": 12,
+        "gpuCount": 1,
+        "hardwareName": "NVIDIA GeForce RTX 4060 Ti",
+        "hwClass": "DISCRETE_GPU",
+        "memTierGb": 16,
+        "os": "linux",
+        "pcieLinks": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "ramGb": 31.35,
+        "unifiedMemory": false,
+        "vramGb": 16.0
+      },
+      "results": [
+        {
+          "avgOutputTokens": 300.0,
+          "avgTotalMs": 4158.47,
+          "avgTps": 72.18,
+          "avgTtftMs": null,
+          "maxTps": 73.88,
+          "minTps": 69.97,
+          "model": "Qwen/Qwen3.5-4B",
+          "numRuns": 3,
+          "provider": "llamacpp"
+        }
+      ],
+      "schemaVersion": 1,
+      "submittedAtUnix": 1798737891,
+      "tool": {
+        "name": "llmfit",
+        "version": "1.1.28"
+      }
+    }
+
+  --- ./donnees/mesures/.local/share/llmfit/benchmarks/pending/1798737920-7f868bea.json ---
+    {
+      "hardware": {
+        "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+        "cpuCores": 12,
+        "gpuCount": 1,
+        "hardwareName": "NVIDIA GeForce RTX 4060 Ti",
+        "hwClass": "DISCRETE_GPU",
+        "memTierGb": 16,
+        "os": "linux",
+        "pcieLinks": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "ramGb": 31.35,
+        "unifiedMemory": false,
+        "vramGb": 16.0
+      },
+      "results": [
+        {
+          "avgOutputTokens": 243.67,
+          "avgTotalMs": 4370.18,
+          "avgTps": 55.02,
+          "avgTtftMs": null,
+          "maxTps": 65.05,
+          "minTps": 48.04,
+          "model": "google/gemma-4-E4B-it",
+          "numRuns": 3,
+          "provider": "llamacpp"
+        }
+      ],
+      "schemaVersion": 1,
+      "submittedAtUnix": 1798737920,
+      "tool": {
+        "name": "llmfit",
+        "version": "1.1.28"
+      }
+    }
+
+  --- ./donnees/mesures/.local/share/llmfit/benchmarks/pending/1798737982-423a5bdc.json ---
+    {
+      "hardware": {
+        "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+        "cpuCores": 12,
+        "gpuCount": 1,
+        "hardwareName": "NVIDIA GeForce RTX 4060 Ti",
+        "hwClass": "DISCRETE_GPU",
+        "memTierGb": 16,
+        "os": "linux",
+        "pcieLinks": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "ramGb": 31.35,
+        "unifiedMemory": false,
+        "vramGb": 16.0
+      },
+      "results": [
+        {
+          "avgOutputTokens": 300.0,
+          "avgTotalMs": 5031.46,
+          "avgTps": 59.64,
+          "avgTtftMs": null,
+          "maxTps": 60.26,
+          "minTps": 58.45,
+          "model": "google/gemma-4-26B-A4B-it",
+          "numRuns": 3,
+          "provider": "llamacpp"
+        }
+      ],
+      "schemaVersion": 1,
+      "submittedAtUnix": 1798737982,
+      "tool": {
+        "name": "llmfit",
+        "version": "1.1.28"
+      }
+    }
+
+  --- ./donnees/mesures/.local/share/llmfit/benchmarks/pending/1798738027-2808c24e.json ---
+    {
+      "hardware": {
+        "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+        "cpuCores": 12,
+        "gpuCount": 1,
+        "hardwareName": "NVIDIA GeForce RTX 4060 Ti",
+        "hwClass": "DISCRETE_GPU",
+        "memTierGb": 16,
+        "os": "linux",
+        "pcieLinks": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "ramGb": 31.35,
+        "unifiedMemory": false,
+        "vramGb": 16.0
+      },
+      "results": [
+        {
+          "avgOutputTokens": 300.0,
+          "avgTotalMs": 4145.32,
+          "avgTps": 72.38,
+          "avgTtftMs": null,
+          "maxTps": 72.92,
+          "minTps": 71.43,
+          "model": "Qwen/Qwen3.5-4B",
+          "numRuns": 3,
+          "provider": "llamacpp"
+        }
+      ],
+      "schemaVersion": 1,
+      "submittedAtUnix": 1798738027,
+      "tool": {
+        "name": "llmfit",
+        "version": "1.1.28"
+      }
+    }
+
+  --- ./donnees/mesures/.local/share/llmfit/benchmarks/pending/1798738047-92e54d18.json ---
+    {
+      "hardware": {
+        "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+        "cpuCores": 12,
+        "gpuCount": 1,
+        "hardwareName": "NVIDIA GeForce RTX 4060 Ti",
+        "hwClass": "DISCRETE_GPU",
+        "memTierGb": 16,
+        "os": "linux",
+        "pcieLinks": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "ramGb": 31.35,
+        "unifiedMemory": false,
+        "vramGb": 16.0
+      },
+      "results": [
+        {
+          "avgOutputTokens": 245.33,
+          "avgTotalMs": 3802.7,
+          "avgTps": 64.76,
+          "avgTtftMs": null,
+          "maxTps": 66.18,
+          "minTps": 62.46,
+          "model": "google/gemma-4-E4B-it",
+          "numRuns": 3,
+          "provider": "llamacpp"
+        }
+      ],
+      "schemaVersion": 1,
+      "submittedAtUnix": 1798738047,
+      "tool": {
+        "name": "llmfit",
+        "version": "1.1.28"
+      }
+    }
+
+  --- ./donnees/mesures/.local/share/llmfit/benchmarks/pending/1798738109-d4f38474.json ---
+    {
+      "hardware": {
+        "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+        "cpuCores": 12,
+        "gpuCount": 1,
+        "hardwareName": "NVIDIA GeForce RTX 4060 Ti",
+        "hwClass": "DISCRETE_GPU",
+        "memTierGb": 16,
+        "os": "linux",
+        "pcieLinks": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "ramGb": 31.35,
+        "unifiedMemory": false,
+        "vramGb": 16.0
+      },
+      "results": [
+        {
+          "avgOutputTokens": 284.25,
+          "avgTotalMs": 4387.56,
+          "avgTps": 64.8,
+          "avgTtftMs": null,
+          "maxTps": 66.43,
+          "minTps": 61.94,
+          "model": "google/gemma-4-E4B-it",
+          "numRuns": 8,
+          "provider": "llamacpp"
+        }
+      ],
+      "schemaVersion": 1,
+      "submittedAtUnix": 1798738109,
+      "tool": {
+        "name": "llmfit",
+        "version": "1.1.28"
+      }
+    }
+
+  --- ./donnees/mesures/.local/share/llmfit/benchmarks/pending/1798738173-86021ee5.json ---
+    {
+      "hardware": {
+        "cpu": "AMD Ryzen 5 9600X 6-Core Processor",
+        "cpuCores": 12,
+        "gpuCount": 1,
+        "hardwareName": "NVIDIA GeForce RTX 4060 Ti",
+        "hwClass": "DISCRETE_GPU",
+        "memTierGb": 16,
+        "os": "linux",
+        "pcieLinks": [
+          {
+            "generation": 4,
+            "index": 0,
+            "max_generation": 4,
+            "max_width": 8,
+            "width": 8
+          }
+        ],
+        "ramGb": 31.35,
+        "unifiedMemory": false,
+        "vramGb": 16.0
+      },
+      "results": [
+        {
+          "avgOutputTokens": 300.0,
+          "avgTotalMs": 10580.64,
+          "avgTps": 28.36,
+          "avgTtftMs": null,
+          "maxTps": 28.96,
+          "minTps": 27.61,
+          "model": "google/gemma-4-26B-A4B-it",
+          "numRuns": 3,
+          "provider": "llamacpp"
+        }
+      ],
+      "schemaVersion": 1,
+      "submittedAtUnix": 1798738173,
+      "tool": {
+        "name": "llmfit",
+        "version": "1.1.28"
+      }
+    }
+
+  --dry-run: nothing was submitted.
+(code 0)

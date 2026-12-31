@@ -1,0 +1,19 @@
+$ llmfit hf-search gemma-4-26B-A4B
+Searching HuggingFace for GGUF models matching 'gemma-4-26B-A4B'...
+
+Repository                                         Type
+-----------------------------------------------------------------
+google/gemma-4-26B-A4B-it                          image-text-to-text
+unsloth/gemma-4-26B-A4B-it-GGUF                    image-text-to-text
+google/gemma-4-26B-A4B-it-qat-q4_0-gguf            image-text-to-text
+unsloth/gemma-4-26B-A4B-it-qat-GGUF                image-text-to-text
+Gryphe/Gemma-4-26B-A4B-StyleTune-V2                text-generation
+HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP image-text-to-text
+smoothovalrock/Gemma-4-26B-A4B-Plato-v1-Heretic-Uncensored-GGUF image-text-to-text
+spellbreak/gemma-4-26B-A4B-it-uncensored           image-text-to-text
+google/gemma-4-26B-A4B                             image-text-to-text
+nvidia/Gemma-4-26B-A4B-NVFP4                       text-generation
+
+To download: llmfit download <repository>
+To list files: llmfit download <repository> --list
+(code 0)

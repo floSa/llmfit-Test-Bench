@@ -65,12 +65,13 @@ def main():
         print(f"| {m['nom']} | {plan['disk_size_gb']:.2f} | {reel:.2f} | {ecart(plan['disk_size_gb'], reel)} |")
 
     # gemma-4-26b : 18 couches d'experts sur 30 au processeur (--n-cpu-moe 18), 8,7 Gio libres sur la carte.
+    # --ram 14G : llmfit choisit alors Q4_K_M, la quantification réellement servie.
     # Mesures : LLM-Service, documentation/routage.md et routage/mesures/resultats.md (15 737 - 7 680 Mio).
     info = json.loads(subprocess.run(
-        [str(ICI / "llmfit.sh"), "--memory", "8.7G", "--ram", "12G", "--json", "info", "google/gemma-4-26B-A4B-it"],
+        [str(ICI / "llmfit.sh"), "--memory", "8.7G", "--ram", "14G", "--json", "info", "google/gemma-4-26B-A4B-it"],
         capture_output=True, text=True, check=True).stdout)["models"][0]
     memoire = info["memory_required_gb"] * 1024
-    print("\n## Couches laissées au processeur (gemma-4-26b, 8,7 Gio libres, 12 Gio de mémoire vive)\n")
+    print("\n## Couches laissées au processeur (gemma-4-26b, 8,7 Gio libres, --ram 14G pour obtenir la même quantification)\n")
     print("| Grandeur | Prédite | Mesurée | Écart |")
     print("|---|---|---|---|")
     print(f"| Mémoire de la carte, Mio ({info['best_quant']}) | {nombre(memoire)} | environ 8 057 | {ecart(memoire, 8057)} |")

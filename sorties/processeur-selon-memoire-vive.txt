@@ -1,0 +1,9 @@
+# llmfit --memory 8.7G --ram <mémoire vive> info google/gemma-4-26B-A4B-it
+mémoire_vive quantification mémoire_carte_Gio jetons_par_s verdict mode
+8G Q4_K_M 13.2 32.3 TooTight GPU
+10G Q2_K 1.52 33.2 Good MoE
+12G Q3_K_M 1.97 22.3 Good MoE
+14G Q4_K_M 2.38 15.9 Good MoE
+16G Q5_K_M 2.79 13.4 Good MoE
+20G Q6_K 3.28 11.2 Good MoE
+31G Q8_0 4.3 8.2 Good MoE

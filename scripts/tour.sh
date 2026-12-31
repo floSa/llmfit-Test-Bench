@@ -98,7 +98,9 @@ for ligne in sys.stdin:
 ' >$S/15-mcp.txt
 
 # 16. Interface en terminal, pilotée par tmux (serveur tmux à part, à nous seuls)
-export TMUX_TMPDIR="$banc/.maison"
+# dossier court : le chemin d'une prise tmux est limité à une centaine de caractères
+TMUX_TMPDIR=$(mktemp -d)
+export TMUX_TMPDIR
 T="tmux -L bancllmfit"
 ecran() { sleep "$2"; $T capture-pane -p -t t | net >"$S/$1"; }
 $T new-session -d -s t -x 170 -y 42 "$L $C"
@@ -113,6 +115,8 @@ $T send-keys -t t S; ecran 16-tui-simulation.txt 2
 $T send-keys -t t Escape; sleep 1
 $T send-keys -t t h; ecran 16-tui-aide.txt 2
 $T kill-server
+rm -f "$TMUX_TMPDIR"/tmux-*/bancllmfit
+rmdir "$TMUX_TMPDIR"/tmux-* "$TMUX_TMPDIR"
 
 # 17. Mesure réelle : la mécanique seulement, contre un faux serveur
 python3 scripts/faux_serveur.py &

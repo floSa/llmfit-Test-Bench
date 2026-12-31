@@ -70,7 +70,8 @@ Mémoire en Mio, vitesse en jetons écrits par seconde, une requête à la fois.
 `gemma-4-26b` (Q4_K_M, 18 couches d'experts sur 30 en mémoire vive).
 
 `llmfit --memory 8.7G --ram 14G info google/gemma-4-26B-A4B-it` : 2 437 Mio prédits pour environ 8 057
-mesurés (-70 %), 16,8 jetons/s prédits pour 28 mesurés (-40 %). La mesure de mémoire est une différence entre
+mesurés (-70 %), 16,8 jetons/s prédits pour 28 mesurés (-40 %). La vitesse prédite bouge un peu d'un lancement
+à l'autre (16 à 17), car llmfit mesure le débit de la mémoire vive à chaque fois. La mesure de mémoire est une différence entre
 deux relevés de la carte (15 737 et 7 680 Mio) : ordre de grandeur.
 
 llmfit suppose que seuls les 8 experts utilisés à chaque mot restent sur la carte. llama.cpp place des couches

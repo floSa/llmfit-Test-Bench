@@ -41,7 +41,7 @@ les concerne vient de leurs pages officielles, lues le 28 décembre 2026.
 | Mémoire | paramètres multipliés par un poids moyen, plus le cache | cache couche par couche, fenêtres glissantes comprises, tampons (selon sa page) | métadonnées du fichier ; écart annoncé d'environ 100 Mio |
 | Couches au processeur | experts utilisés seulement | experts laissés en mémoire vive comme `--n-cpu-moe` (selon sa page) | nombre de couches à donner |
 | Mesure réelle | `bench`, sur un serveur démarré | `whichllm bench` | non, calcul d'un débit maximal |
-| Interfaces | terminal, web, API, MCP | ligne de commande | ligne de commande, bibliothèque Go |
+| Interfaces | terminal, web, API, MCP | ligne de commande (selon sa page) | ligne de commande, bibliothèque Go |
 | Licence | MIT | MIT | MIT |
 | Étoiles, version | 42 057, v1.1.28 | 6 954, v0.6.11 | 325, v0.32.1 |
 

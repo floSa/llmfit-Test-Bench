@@ -106,3 +106,5 @@ KV Cache Alternatives:
   q4_0           0.56       3.58       -72%  llama.cpp --cache-type-k q4_0 --cache-type-v q4_0 (quality drop)
   tq             0.34       3.36       -83%  Experimental: not in upstream vLLM, see 0xSero/turboquant; applies to 8 full-attention layers; 24 recurrent layers use fixed state covered by runtime overhead
 
+# Verdict (champ « current » de --json) pendant que la carte était occupée à 15 912 Mio, relevé le même jour :
+# {"fit_level": "Good", "run_mode": "CpuOffload", "estimated_tps": 23.74}

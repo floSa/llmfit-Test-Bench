@@ -34,8 +34,8 @@ couper. Les accès au réseau lus dans le code, tous liés à une action :
 | `bench --share` | GitHub : publie les mesures **avec la description de la machine** | ne pas l'utiliser ; `--dry-run` montre le contenu |
 
 llmfit interroge aussi les serveurs de modèles de la machine (Ollama, LM Studio, vLLM, llama.cpp sur le port
-8080 par défaut). Le tour de l'outil a tourné sans aucun réseau (`unshare -rn`), et tout a répondu. Aucune
-capture des échanges réseau n'a été faite.
+8080 par défaut). Hors recherche et mise à jour du catalogue, le tour de l'outil a tourné sans aucun réseau
+(`unshare -rn`), et tout a répondu. Aucune capture des échanges réseau n'a été faite.
 
 ## 3. Détecter la machine
 
@@ -49,7 +49,7 @@ Vérification sous WSL ([sortie](../sorties/01-systeme.txt)) :
 | Élément | llmfit | Vérifié par | Verdict |
 |---|---|---|---|
 | Carte | RTX 4060 Ti, 16,00 « GB » | `nvidia-smi` : 16 380 Mio | juste |
-| Mémoire libre de la carte | 8,46 | `nvidia-smi` : 8 661 Mio au même moment | juste, affichage de Windows compris dans l'occupé |
+| Mémoire libre de la carte | 8,46 | `nvidia-smi` : 8 661 Mio au même moment (les valeurs bougent ensuite) | juste, affichage de Windows compris dans l'occupé |
 | Mémoire vive | 31,35 | `free` et `.wslconfig` (32 Go) | c'est la part donnée à WSL ; Windows en a 61,6 |
 | Processeur | 12 cœurs | Ryzen 5 9600X, 6 cœurs et 12 fils | ce sont les fils |
 
@@ -89,7 +89,7 @@ llmfit recommend --models Qwen/Qwen3.5-4B,google/gemma-4-E4B-it,google/gemma-4-2
 ```
 
 Les trois premiers conseils généraux ([sortie](../sorties/07-conseil.txt)) sont des dépôts de particuliers :
-des mélanges ou des retouches de Qwen, en AWQ ou Q8_0. Pour un choix sérieux, **donner sa propre liste avec
+des mélanges ou des retouches de Qwen, en AWQ, AutoRound ou Q8_0. Pour un choix sérieux, **donner sa propre liste avec
 `--models`**. L'option `--output-llamacpp` n'a ajouté ici aucune commande de lancement, seulement une commande
 de vérification `llama-bench`.
 
@@ -194,7 +194,8 @@ Essayés ([recherche](../sorties/19-recherche-huggingface.txt), [mise à jour](.
 
 1. **Le verdict de `plan` change avec ce qui est chargé.** Sans `--memory`, il juge sur la mémoire libre du
    moment. Carte occupée par un autre banc, le même `chat` passe de 68 à 24 jetons/s, « partagé avec le
-   processeur » ([sortie](../sorties/plan-carte-occupee.txt)). Fixer `--memory 16380M` pour comparer.
+   processeur » dans la réponse JSON ; le texte, lui, ne montre que la mention de la mémoire libre
+   ([sortie](../sorties/plan-carte-occupee.txt)). Fixer `--memory 16380M` pour comparer.
 2. **Avec des couches au processeur, le conseil change avec la mémoire vive libre.** Même modèle, même carte :
    Q3_K_M avec 12 Gio, Q4_K_M avec 14, Q8_0 avec 31, et de 8 à 22 jetons/s
    ([sortie](../sorties/processeur-selon-memoire-vive.txt)). llmfit prend la plus grosse quantification qui

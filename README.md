@@ -1,49 +1,71 @@
-# llmfit : tutoriel court et banc d'essai
+# llmfit : service, banc d'essai et manuel utilisateur
 
-**llmfit regarde la machine et dit, sans rien télécharger, quels modèles de langage y tiennent, avec quelle
-mémoire et à quelle vitesse.** La question de ce banc : **peut-on le croire avant de télécharger un modèle ?**
+**llmfit regarde l'ordinateur et dit quels modèles de langage y tiennent, avec quelle mémoire et à quelle vitesse, avant tout téléchargement.** Ce dépôt l'installe, apprend à s'en servir et compare ses prédictions à la réalité : il est bon pour trier, pas pour trancher.
 
-llmfit 1.1.28, WSL2, une carte NVIDIA RTX 4060 Ti de 16 Go. Aucun modèle téléchargé ni chargé pour ce banc :
-les prédictions sont comparées à des mesures déjà faites sur cette machine.
+![llmfit](https://img.shields.io/badge/llmfit-1.1.28-informational)
+![Linux](https://img.shields.io/badge/linux-x86__64-informational)
+![Python](https://img.shields.io/badge/python-uv-informational)
+![Licence](https://img.shields.io/badge/licence-MIT-green)
 
-## Réponse courte
+Commencer par le **[manuel utilisateur](documentations/README.md)**. Le chapitre le plus utile est [Savoir si un modèle tient](documentations/manuel/04-savoir-si-un-modele-tient.md).
 
-**Pour trier, oui. Pour décider qu'un modèle tient ou pour annoncer une vitesse, non.**
-
-| Modèle | Mémoire : prédite / mesurée (Mio) | Écart | Vitesse : prédite / mesurée (jetons/s) | Écart |
-|---|---|---|---|---|
-| `chat` (Qwen3.5 4B) | 4 178 / 5 293 | -21 % | 68,0 / 68,1 | 0 % |
-| `gemma-4-e4b` | 7 791 / 5 180 | +50 % | 39,6 / 63,2 | -37 % |
-| `gemma-4-26b-lite` | 15 842 / 13 616 | +16 % | 24,3 / 61 | -60 % |
-| `gemma-4-26b`, une partie au processeur | 2 437 / environ 8 057 | -70 % | 16,8 / 28 | -40 % |
-
-Réglages identiques à ceux du service (quantification, contexte). Détail et sources :
-[fiche de résultats](documentation/fiche-de-sortie.md).
-
-## Commencer à lire
-
-| Temps | Lire |
-|---|---|
-| 5 minutes | [Quand choisir llmfit](documentation/quand-choisir.md) |
-| 10 minutes | [Fiche de résultats](documentation/fiche-de-sortie.md) |
-| 20 minutes | [Manuel](documentation/manuel.md) : chaque usage, puis les pièges |
-
-## Rejouer
-
-Prérequis : Linux x86_64, `curl`, `unshare`, `tmux`, `uv`, et pour la comparaison une carte NVIDIA.
-
-```bash
-scripts/installer.sh                        # 9,3 Mo, somme de contrôle vérifiée, installé dans bin/
-uv run --no-project scripts/comparer.py     # les tableaux de prédiction contre mesure
-scripts/rejouer.sh                          # tous les usages, sans réseau, sorties dans sorties/
-scripts/avec_reseau.sh                      # les deux usages qui interrogent Hugging Face
-scripts/llmfit.sh                           # l'interface en terminal
+```text
+llmfit-Test-Bench/
+├── service/            installer et lancer llmfit
+├── banc-essai/
+│   ├── llmfit/         mesures, comparaison, captures d'écran
+│   ├── communs/        outils partagés
+│   └── resultats/      résultats bruts
+└── documentations/
+    ├── manuel/         11 chapitres
+    ├── annexes/        mesures, outils voisins, automatisation, essais
+    └── img/            captures annotées
 ```
 
-| Dossier | Contenu |
-|---|---|
-| `scripts/` | installation, lancement isolé, comparaison, tour de l'outil, mesures de référence (`mesures.json`) |
-| `sorties/` | ce que chaque commande a rendu le 28 décembre 2026 |
-| `documentation/` | manuel, quand choisir, fiche de résultats, journal |
+## Lancer llmfit
 
-Licence du dépôt : MIT. llmfit : MIT ([dépôt officiel](https://github.com/AlexsJones/llmfit)).
+Il faut Linux ou WSL2, et `curl`.
+
+```bash
+service/installer.sh
+```
+
+```bash
+service/llmfit.sh
+```
+
+La liste des modèles s'affiche dans le terminal. `q` pour quitter. Rien n'est installé dans le système : tout reste dans `donnees/`, ignoré par git.
+
+## Rejouer le banc
+
+Après l'installation, avec [uv](https://docs.astral.sh/uv/). Comparer les prédictions aux mesures, sans charger de modèle :
+
+```bash
+uv run --no-project banc-essai/llmfit/comparer.py
+```
+
+Les autres essais sont décrits dans [banc-essai](banc-essai/README.md).
+
+## Lire la documentation
+
+| Besoin | Page |
+|---|---|
+| Utiliser llmfit pas à pas | [Manuel](documentations/README.md) |
+| Savoir s'il convient | [Découvrir llmfit](documentations/manuel/01-decouvrir-llmfit.md) |
+| Vérifier une prédiction | [Mesurer pour de vrai](documentations/manuel/07-mesurer-pour-de-vrai.md) |
+| Le comparer à whichllm et gguf-parser | [Annexe A2](documentations/annexes/A2-outils-voisins.md) |
+| Versions, réseau, licences | [Fiche technique](documentations/fiche-technique.md) |
+
+## Résultats
+
+![Mémoire et vitesse annoncées par llmfit, et mesurées, pour quatre réglages](documentations/img/prediction-et-mesure.png)
+
+| Question | Réponse |
+|---|---|
+| Reconnaît-il la machine ? | oui, carte graphique et WSL compris |
+| La mémoire annoncée est-elle juste ? | c'est un ordre de grandeur : de 21 % trop basse à 50 % trop haute |
+| Et si le modèle est partagé avec le processeur ? | non, 71 % trop basse |
+| La vitesse annoncée est-elle juste ? | pour Qwen3.5 4B, oui ; pour les Gemma, 40 à 60 % trop basse |
+| Son classement désigne-t-il le meilleur modèle ? | non : sur les trois modèles essayés, l'ordre est l'inverse de leurs bonnes réponses à 60 questions |
+
+Trois modèles, sur une carte NVIDIA RTX 4060 Ti de 16 Go. Détail : [annexe A1](documentations/annexes/A1-evaluation.md), [rapport d'essais](documentations/annexes/A6-rapport-d-essais.md).
